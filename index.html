@@ -1,64 +1,1416 @@
 <!doctype html><html lang="zh-Hant"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>慢慢來・貓貓來｜包場試算</title><style>.v4-check{list-style:none;padding:0;margin:12px 0}.v4-check li{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.v4-check li:before{content:"✓";color:#68865b;font-weight:bold}.v4-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.v4-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}.v4-block{margin:18px 0;white-space:pre-wrap}.v4-block a{color:#a35d2c;overflow-wrap:anywhere}.v4-announcement{padding:12px;background:#faeedd;border-radius:12px}.v4-logo{max-width:130px;max-height:100px;object-fit:contain} *{box-sizing:border-box}body{margin:0;background:#f7eee4;color:#493b30;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC','Microsoft JhengHei',sans-serif;line-height:1.65}main{max-width:560px;margin:24px auto;background:#fffcf8;padding:28px 22px;border-radius:24px;box-shadow:0 8px 32px #80502d12}header,footer{text-align:center}h1{color:#b46c32;font-size:28px;margin:0}small,.muted{color:#88796b;font-size:13px}.english{letter-spacing:4px;font-size:11px;color:#9b806a}h2{font-size:22px;margin:24px 0 4px}hr{border:0;border-top:1px solid #e5d6c6;margin:24px 0}label{display:block;font-weight:600;margin:18px 0 8px}select,button{font:inherit;color:inherit;border:1px solid #d9c6b4;border-radius:10px;background:white;padding:10px;cursor:pointer}select{width:100%}.hours{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.active{background:#b46c32;color:white;border-color:#b46c32}.result{background:#faeedd;border-radius:18px;text-align:center;padding:22px;margin:22px 0 12px}.avg{font-size:38px;font-weight:750;color:#a35d2c;line-height:1.3}.total{font-size:27px;font-weight:700;color:#80502d}.result hr{margin:14px 0}.saving{color:#a35d2c;font-size:14px;margin-top:8px}#copy{width:100%;margin:12px 0;color:#a35d2c}details{margin:12px 0}summary{cursor:pointer;color:#a35d2c;font-weight:600;padding:8px 0}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}th,td{padding:9px 5px;text-align:right;border-bottom:1px solid #e5d6c6}th:first-child,td:first-child{text-align:left}.selected{color:#a35d2c;background:#faeedd;font-weight:bold}header .offer{color:#b46c32;font-weight:600}footer .tag{color:#493b30;font-weight:600}footer h3{color:#b46c32}header .offer{font-size:14px;margin-top:8px}footer h3{font-size:21px;margin:22px 0 12px}footer .tag{margin-top:24px}footer p{margin:0}@media(max-width:600px){main{margin:0;min-height:100vh;border-radius:0}}input,textarea{font:inherit;width:100%;padding:10px;border:1px solid #d9c6b4;border-radius:10px;background:white}#moreHours{margin:8px 0 0}#moreHours summary{border:1px solid #d9c6b4;border-radius:10px;padding:10px 12px;background:white}#extraHours{margin-top:8px}[hidden]{display:none!important}button:disabled{opacity:.5}#reserve button,#payment button{width:100%;margin-top:12px}#message{white-space:pre-wrap;color:#a35d2c}.line-contact{margin:24px 0 8px}.line-contact:has(#line[hidden]){display:none}.line-contact a{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #ddc9b5;border-radius:16px;background:#f9f0e5;color:#493b30;text-decoration:none;transition:background .15s}.line-contact a:hover{background:#f2e3d0}.line-contact a:focus-visible{outline:2px solid #a35d2c;outline-offset:3px}.line-mark{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:13px;background:#06c755;color:#fff;font-size:11px;font-weight:800;letter-spacing:-.25px}.line-mark svg{width:28px;height:28px}.line-copy{flex:1;min-width:0;text-align:left}.line-copy strong{display:block;font-size:15px;color:#80502d}.line-copy small{display:block;font-size:12px;color:#88796b}.line-arrow{color:#a35d2c;font-size:21px;line-height:1}
 :root{--accent:#b46c32;--check:#68865b;--panel:#faeedd;--button:#b46c32;--font-size:16px;--header-align:center}body{font-size:var(--font-size)}header{text-align:var(--header-align)}h1,header .offer,footer h3{color:var(--accent)}.result{background:var(--panel)}.active{background:var(--button);border-color:var(--button)}.v4-check li:before{color:var(--check)}
-</style></head><body><main><header><img id="v4Logo" class="v4-logo" alt="品牌標誌" hidden><h1 id="brandName">慢慢來・貓貓來</h1><div class="english" id="v4English">PRIVATE CAT SPACE</div><h2 id="v4Title">專屬於你的療癒時光 🐾</h2><div class="muted" id="v4Description">選擇人數與時間，即時查看含飲品的包場費用</div><div class="offer" id="v4Promotion">人越多越優惠 · 待越久越划算</div></header><div id="v4Announcement"></div><section id="v5Lookup"><details><summary data-copy="v5_find">找回我的訂單</summary><label for="v5LinkInput" data-copy="v5_paste">貼上專屬訂單連結</label><input id="v5LinkInput" type="text" autocomplete="off" spellcheck="false"><button type="button" id="v5Open" data-copy="v5_open">開啟訂單</button></details></section><hr><label for="people" data-copy="static_people">今天有幾位朋友呢？</label><select id="people"></select><label data-copy="static_1">想享受多久的專屬時光？</label><div class="hours" id="hours"></div><details id="moreHours" hidden><summary id="moreHoursLabel" data-copy="static_moreHoursLabel">更多包場時數</summary><div class="hours" id="extraHours"></div></details><section class="result" aria-live="polite"><div class="muted" id="v4AvgLabel">平均每人每小時 · 含飲品</div><div class="avg" id="avg"></div><hr id="v4AvgDivider"><div class="muted" id="v4TotalLabel">私人包場總價 · 含飲品</div><div class="total" id="total"></div><div class="muted" id="v4Per" hidden></div><div class="saving" id="saving"></div><div class="muted" id="v4Deposit" hidden></div></section><div class="muted" id="note"></div><button id="copy" data-copy="static_copy">複製包場方案</button><details id="v4TotalTable"><summary data-copy="static_4">查看完整包場總價</summary><div class="scroll"><table id="totals"></table></div><p class="muted" data-copy="static_5">以上為包場總價，單位為新台幣。</p></details><details id="v4RateTable"><summary data-copy="static_6">查看完整收費標準</summary><div class="scroll"><table><thead><tr><th data-copy="static_7">人數</th><th data-copy="static_8">第一小時</th><th data-copy="static_9">第二小時</th><th data-copy="static_10">第三小時起</th></tr></thead><tbody id="rates"></tbody></table></div><p class="muted" data-copy="static_11">以上皆為每人每小時收費，依各小時費率分段累計。最低計費人數依最新設定為準。</p></details><hr><div id="v4Blocks"></div><div id="publicContent"></div><p id="message" role="status" data-copy="loading">正在讀取最新收費設定…</p><section id="reserve" hidden><h2 data-copy="static_12">預約專屬時光</h2><label for="date" data-copy="static_date">日期</label><input id="date" type="date"><label for="slot" data-copy="static_slot">可預約時段</label><select id="slot"></select><button id="search" data-copy="static_search">查詢時段</button><form id="bookingForm"><label for="name" data-copy="static_name">姓名</label><input id="name" required maxlength="100" autocomplete="name"><label for="phone" data-copy="static_phone">手機</label><input id="phone" required type="tel" autocomplete="tel" maxlength="20"><label for="memo" data-copy="static_memo">備註（選填）</label><textarea id="memo" maxlength="1000"></textarea><p id="v4Notice" style="white-space:pre-wrap" hidden></p><p id="policy"></p><p id="deposit"></p><label><input id="agree" type="checkbox" required style="width:auto"> <span data-copy="agree">我已確認金額及預約政策</span></label><button class="active" id="submitBooking" data-copy="static_submitBooking">確認預約</button></form></section><section id="payment" hidden><h2 data-copy="v5_payment_title">訂單與付款</h2><p id="receipt" style="white-space:pre-wrap"></p><p id="v5Countdown" aria-live="off"></p><button type="button" id="v5CopyLink" data-copy="v5_link">複製專屬訂單連結</button><p class="muted" data-copy="v5_link_notice">請自行保存此連結。持有連結者可查看訂單及回報付款，請勿公開分享。</p><button type="button" id="v5CopyAmount" data-copy="v5_copy_amount">複製訂金金額</button><p id="v4PaymentNotice" style="white-space:pre-wrap" hidden></p><button id="v4CopyBank" type="button" data-copy="static_v4CopyBank">複製銀行帳號</button><label for="last5" data-copy="static_last5">轉帳末五碼</label><input id="last5" inputmode="numeric" maxlength="5" pattern="[0-9]{5}"><button id="report" data-copy="static_report">回報付款</button><button id="status" data-copy="static_status">查詢訂單狀態</button><button type="button" id="v5New" data-copy="v5_new">返回包場試算</button></section><div class="line-contact"><a id="line" hidden rel="noopener noreferrer" aria-label="透過官方 LINE 聯絡慢慢來・貓貓來"><span class="line-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path fill="white" d="M16 4C8.8 4 3 8.8 3 14.7c0 5.3 4.6 9.7 10.8 10.5l-.6 3.1c-.1.7.4 1 1 .6 2.6-1.4 7.1-4.3 10-7.2 3.1-3 4.8-4.8 4.8-7C29 8.8 23.2 4 16 4Z"/><text x="16" y="17" text-anchor="middle" font-size="7.4" font-weight="800" font-family="Arial,sans-serif" fill="#06c755">LINE</text></svg></span><span class="line-copy"><strong data-copy="static_25">官方 LINE｜聯絡我們</strong><small data-copy="static_26">包場諮詢・預約問題</small></span><span class="line-arrow" aria-hidden="true">›</span></a></div><hr><footer><h3 id="v4FooterTitle">慢慢來 · 今天不趕時間</h3><p class="muted" id="v4Adoption" style="white-space:pre-wrap">這裡的貓孩子都在找家<br>你也能在這裡遇見命定貓貓 🐾</p><p class="tag" id="v4FooterTag">整個空間只屬於你們</p></footer></main><script>
-const $=id=>document.getElementById(id),fmt=x=>Number(x).toLocaleString('en-US');let c,h,order,busy=false;const base='https://zrvjipgxauoibnrfmmvr.supabase.co/rest/v1/rpc/',key='sb_publishable_7RoDf8t9Q53TaJmSKolK9A_ydY4TUS7';
-async function rpc(n,p={}){let r=await fetch(base+n,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(p)});let v=await r.json();if(!r.ok)throw Error(v.message||'連線失敗');return v}function msg(t){$('message').textContent=t}function err(e){msg(({PRICE_CHANGED:copyText('price_changed'),EXISTING_PENDING_BOOKING:copyText('pending_exists'),TRY_LATER:copyText('try_later'),BOOKING_CLOSED:copyText('booking_closed'),INVALID_PHONE:copyText('invalid_phone'),BOOKING_NOT_FOUND_OR_EXPIRED:copyText('expired_error')})[e.message]||copyText('generic_error'))}function price(p,t){let k=Math.max(c.charge_people,p),r=c.rules.find(r=>k>=r.min_people&&(r.max_people==null||k<=r.max_people));return k*(r.first_hour+(t>=2?r.second_hour:0)+Math.max(0,t-2)*r.additional_hour)}function quote(){let total=price(+$('people').value,h),deposit=Math.ceil(total*c.deposit_percent/100);return {total,deposit}}function clearSlots(){$('slot').replaceChildren(new Option(copyText('slot_prompt'),''));$('agree').checked=false}function render(){let p=+$('people').value,k=Math.max(c.charge_people,p),r=c.rules.find(r=>k>=r.min_people&&(r.max_people==null||k<=r.max_people)),{total,deposit}=quote(),saving=k*h*r.first_hour-total;$('avg').textContent='NT$ '+fmt(Math.round(total/p/h));$('total').textContent='NT$ '+fmt(total);$('saving').textContent=saving>0?copyText('saving')+' '+fmt(saving)+' 元':'';renderV4Quote(total,deposit,p);$('note').textContent=p<k?copyText('min_charge')+'：'+k+' 人':p>20?copyText('large_group'):'';for(let b of document.querySelectorAll("#hours button, #extraHours button")){b.classList.toggle('active',+b.dataset.h===h);b.setAttribute('aria-pressed',+b.dataset.h===h)}$('moreHoursLabel').textContent=h>5?copyText('more_selected').replaceAll('{hours}',String(h)):copyText('static_moreHoursLabel');$('deposit').textContent=`總價 NT$ ${fmt(total)}｜訂金 NT$ ${fmt(deposit)}｜尾款 NT$ ${fmt(total-deposit)}`;let ts=Array.from({length:Math.min(c.max_hours-c.min_hours+1,5)},(_,i)=>c.min_hours+i);let html='<thead><tr><th>人數</th>'+ts.map(t=>'<th>'+t+'H</th>').join('')+'</tr></thead><tbody>';for(let i=c.min_people;i<=Math.min(c.max_people,100);i++){html+='<tr><td>'+i+'人</td>';for(let t of ts)html+='<td'+(i===p&&t===h?' class="selected"':'')+'>'+fmt(price(i,t))+'</td>';html+='</tr>'}$('totals').innerHTML=html+'</tbody>';clearSlots()}
-function datePlus(n){let d=new Date(new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'})+'T12:00:00+08:00');d.setTime(d.getTime()+n*86400000);return d.toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'})}function dt(x){return new Date(x).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})}function showOrder(){if(!order)return; $('payment').hidden=false;$('reserve').hidden=true;v5Refresh();}
-async function init(){try{c=await rpc('customer_config');if(!c||!c.rules)throw Error('config');if(c.max_people>1000)throw Error('limits');let publicData=null;try{publicData=await rpc('get_public_website_content');const row=publicData?.content?.find(x=>x.content_key==='booking_v2_display_options');if(row)applyCopy(v4Parse(row.content,{}))}catch(e){}for(let p=c.min_people;p<=c.max_people;p++)$('people').add(new Option(p===1?'1 人・'+copyText('single_person'):p+' 人',p));$('people').value=String(Math.max(c.min_people,Math.min(2,c.max_people)));h=c.min_hours;for(let t=c.min_hours;t<=c.max_hours;t++){let b=document.createElement('button');b.textContent=t+'H';b.dataset.h=t;b.onclick=()=>{h=t;render()};$(t<=5?'hours':'extraHours').append(b)}$('moreHours').hidden=!$('extraHours').children.length;if(h>5)$('moreHours').open=true;$('rates').innerHTML=c.rules.map(r=>'<tr><td>'+r.min_people+(r.max_people==null?' 人以上':r.max_people===r.min_people?' 人':'～'+r.max_people+' 人')+'</td>'+[r.first_hour,r.second_hour,r.additional_hour].map(v=>'<td>$'+fmt(v)+'</td>').join('')+'</tr>').join('');$('people').onchange=render;render();$('date').min=datePlus(Math.max(1,c.min_days));$('date').max=datePlus(c.max_days);$('date').value=$('date').min;$('date').onchange=clearSlots;$('policy').textContent=`${copyText('policy_heading')}：距開始至少 ${c.cancellation_hours} 小時，訂金退還 ${c.early_refund_percent}%；不足則退還 ${c.late_refund_percent}%。免費改期上限 ${c.free_reschedule_count} 次，須符合通知期限。`;if(c.line_url&&/^https:\/\/(lin\.ee|line\.me)\//.test(c.line_url)){$('line').href=c.line_url;$('line').hidden=false} $('reserve').hidden=!c.enabled;msg(c.enabled?'':copyText('closed'));try{let a=publicData;if(!a)throw Error('content');applyV4(a);for(let v of a.content||[]){if(v.content_key.startsWith('booking_v2_'))continue;let p=document.createElement('p');p.style.whiteSpace='pre-wrap';p.textContent=v.display_name+'\n'+v.content;$('publicContent').append(p)}}catch(e){} }catch(e){msg(copyText('load_error'));$('copy').disabled=true}}
-$('copy').onclick=async()=>{if(!c)return;let s=`${$('brandName').textContent}\n${$('people').value}人／${h}小時\n${copyText('total_label')}${v4Suffix?" · "+v4Suffix:""}：NT$ ${fmt(quote().total)}`;try{await navigator.clipboard.writeText(s);msg(copyText('copied'))}catch(e){prompt(copyText('copy_prompt'),s)}};
-$('search').onclick=async()=>{let d=$('date').value,t=h;clearSlots();try{let rows=await rpc('customer_slots',{p_date:d,p_hours:t});if(d!==$('date').value||t!==h)return;for(let r of rows)$('slot').add(new Option(dt(r.slot_start)+' ～ '+dt(r.slot_end),r.slot_start));msg(rows.length?copyText('choose_slot'):copyText('no_slots'))}catch(e){err(e)}};
-$('bookingForm').onsubmit=async e=>{e.preventDefault();if(busy)return;if(!$('slot').value){msg(copyText('require_slot'));return}busy=true;$('submitBooking').disabled=true;try{let q=quote();order=await rpc('customer_reserve',{p_name:$('name').value,p_phone:$('phone').value,p_people:+$('people').value,p_hours:h,p_start:$('slot').value,p_expected_total:q.total,p_expected_deposit:q.deposit,p_note:$('memo').value});v5Save(order);showOrder();msg(copyText('reserved'))}catch(e){err(e)}finally{busy=false;$('submitBooking').disabled=false}};
-$('report').onclick=async()=>{if(!order||!v5Current?.payable||v5Remaining()<=0||!/^\d{5}$/.test($('last5').value)){msg(copyText('last5_error'));return} $('report').disabled=true;try{await rpc('customer_report',{p_id:order.id,p_token:order.token,p_last5:$('last5').value});msg(copyText('reported'));await v5Refresh()}catch(e){err(e);await v5Refresh()}};$('status').onclick=()=>v5Refresh();
-const copyRegistry={"static_people":{"default":"今天有幾位朋友呢？","group":"價格與聯絡"},"static_1":{"default":"想享受多久的專屬時光？","group":"價格與聯絡"},"static_moreHoursLabel":{"default":"更多包場時數","group":"價格與聯絡"},"static_copy":{"default":"複製包場方案","group":"價格與聯絡"},"static_4":{"default":"查看完整包場總價","group":"價格與聯絡"},"static_5":{"default":"以上為包場總價，單位為新台幣。","group":"價格與聯絡"},"static_6":{"default":"查看完整收費標準","group":"價格與聯絡"},"static_7":{"default":"人數","group":"價格與聯絡"},"static_8":{"default":"第一小時","group":"價格與聯絡"},"static_9":{"default":"第二小時","group":"價格與聯絡"},"static_10":{"default":"第三小時起","group":"價格與聯絡"},"static_11":{"default":"以上皆為每人每小時收費，依各小時費率分段累計。最低計費人數依最新設定為準。","group":"價格與聯絡"},"static_12":{"default":"預約專屬時光","group":"預約與介面"},"static_date":{"default":"日期","group":"預約與介面"},"static_slot":{"default":"可預約時段","group":"預約與介面"},"static_search":{"default":"查詢時段","group":"預約與介面"},"static_name":{"default":"姓名","group":"預約與介面"},"static_phone":{"default":"手機","group":"預約與介面"},"static_memo":{"default":"備註（選填）","group":"預約與介面"},"static_submitBooking":{"default":"確認預約","group":"預約與介面"},"static_20":{"default":"訂金付款","group":"預約與介面"},"static_v4CopyBank":{"default":"複製銀行帳號","group":"預約與介面"},"static_last5":{"default":"轉帳末五碼","group":"預約與介面"},"static_report":{"default":"回報付款","group":"預約與介面"},"static_status":{"default":"查詢訂單狀態","group":"預約與介面"},"static_25":{"default":"官方 LINE｜聯絡我們","group":"價格與聯絡"},"static_26":{"default":"包場諮詢・預約問題","group":"價格與聯絡"},"agree":{"default":"我已確認金額及預約政策","group":"預約與介面"},"slot_prompt":{"default":"請先查詢時段","group":"動態提示與標題"},"more_selected":{"default":"更多包場時數（已選 {hours}H）","group":"動態提示與標題"},"saving":{"default":"已享時數優惠","group":"動態提示與標題"},"min_charge":{"default":"最低計費人數","group":"動態提示與標題"},"large_group":{"default":"超過20人請先洽詢空間安排。","group":"動態提示與標題"},"single_person":{"default":"單人獨享","group":"動態提示與標題"},"avg_label":{"default":"平均每人每小時","group":"動態提示與標題"},"total_label":{"default":"私人包場總價","group":"動態提示與標題"},"per_label":{"default":"平均每人","group":"動態提示與標題"},"faq_title":{"default":"常見問題","group":"動態提示與標題"},"gallery_title":{"default":"空間一覽","group":"動態提示與標題"},"gallery_alt":{"default":"店內環境","group":"動態提示與標題"},"address_title":{"default":"店家地址","group":"動態提示與標題"},"transport_title":{"default":"交通方式","group":"動態提示與標題"},"maps_link":{"default":"查看 Google Maps","group":"動態提示與標題"},"instagram_link":{"default":"追蹤 Instagram","group":"動態提示與標題"},"loading":{"default":"正在讀取最新收費設定…","group":"動態提示與標題"},"closed":{"default":"目前尚未開放線上預約。","group":"動態提示與標題"},"load_error":{"default":"暫時無法讀取最新價格，請稍後重新整理。","group":"動態提示與標題"},"copied":{"default":"已複製包場方案","group":"動態提示與標題"},"copy_prompt":{"default":"請複製包場方案","group":"動態提示與標題"},"choose_slot":{"default":"請選擇時段","group":"動態提示與標題"},"no_slots":{"default":"此日沒有可預約時段。","group":"動態提示與標題"},"require_slot":{"default":"請先選擇時段","group":"動態提示與標題"},"reserved":{"default":"已保留時段，請依期限完成付款及回報。","group":"動態提示與標題"},"last5_error":{"default":"請輸入五位數字","group":"動態提示與標題"},"reported":{"default":"已回報，等待店家核對。","group":"動態提示與標題"},"bank_copied":{"default":"已複製銀行帳號","group":"動態提示與標題"},"bank_copy_error":{"default":"請手動複製上方銀行帳號","group":"動態提示與標題"},"price_changed":{"default":"價格已更新，請重新整理後確認。","group":"動態提示與標題"},"pending_exists":{"default":"已有待付款預約，請完成原訂單或聯絡店家。","group":"動態提示與標題"},"try_later":{"default":"目前預約繁忙，請稍後再試。","group":"動態提示與標題"},"booking_closed":{"default":"目前尚未開放預約。","group":"動態提示與標題"},"invalid_phone":{"default":"請確認電話格式。","group":"動態提示與標題"},"expired_error":{"default":"付款期限已過或已回報，請查詢訂單狀態或聯絡店家。","group":"動態提示與標題"},"generic_error":{"default":"操作未完成，請重新查詢或聯絡店家。","group":"動態提示與標題"},"payment_reminder":{"default":"如有付款疑問，請聯絡店家。","group":"動態提示與標題"},"line_aria":{"default":"透過官方 LINE 聯絡我們","group":"動態提示與標題"},"status_intro":{"default":"訂單狀態","group":"動態提示與標題"},"policy_heading":{"default":"取消政策","group":"動態提示與標題"},"order_heading":{"default":"訂單資訊","group":"動態提示與標題"},"v5_find":{"default":"找回我的訂單","group":"訂單與付款"},"v5_link":{"default":"複製專屬訂單連結","group":"訂單與付款"},"v5_link_notice":{"default":"請自行保存此連結。持有連結者可查看訂單及回報付款，請勿公開分享。","group":"訂單與付款"},"v5_paste":{"default":"貼上專屬訂單連結","group":"訂單與付款"},"v5_open":{"default":"開啟訂單","group":"訂單與付款"},"v5_invalid":{"default":"無法開啟訂單，請確認完整連結或聯絡店家。","group":"訂單與付款"},"v5_loading":{"default":"正在確認訂單最新狀態…","group":"訂單與付款"},"v5_copied":{"default":"已複製","group":"訂單與付款"},"v5_copy_amount":{"default":"複製訂金金額","group":"訂單與付款"},"v5_total":{"default":"包場總額","group":"訂單與付款"},"v5_deposit":{"default":"應付訂金","group":"訂單與付款"},"v5_paid":{"default":"已確認收款","group":"訂單與付款"},"v5_balance":{"default":"尚未支付","group":"訂單與付款"},"v5_refunded":{"default":"已退款","group":"訂單與付款"},"v5_refund_due":{"default":"待處理退款","group":"訂單與付款"},"v5_deadline":{"default":"付款及回報期限","group":"訂單與付款"},"v5_countdown":{"default":"剩餘付款時間","group":"訂單與付款"},"v5_expired":{"default":"已過付款期限，請勿轉帳。若已轉帳請聯絡店家。","group":"訂單與付款"},"v5_bank_note":{"default":"以下為店家目前提供的付款資訊；如與原訂單指示不同，請先聯絡店家。","group":"訂單與付款"},"v5_no_bank":{"default":"目前無法提供付款資訊，請聯絡店家。","group":"訂單與付款"},"v5_review":{"default":"已回報付款，等待店家確認實際入帳。","group":"訂單與付款"},"v5_new":{"default":"返回包場試算","group":"訂單與付款"},"v5_copy_fail":{"default":"請長按複製以下內容","group":"訂單與付款"},"v5_status":{"default":"訂單狀態","group":"訂單與付款"},"v5_time":{"default":"包場時間","group":"訂單與付款"},"v5_status_pending_payment":{"default":"待付款","group":"訂單與付款"},"v5_status_pending_review":{"default":"待核帳","group":"訂單與付款"},"v5_status_confirmed":{"default":"已確認","group":"訂單與付款"},"v5_status_completed":{"default":"已完成","group":"訂單與付款"},"v5_status_cancelled":{"default":"已取消","group":"訂單與付款"},"v5_status_expired":{"default":"已逾期","group":"訂單與付款"},"v5_status_no_show":{"default":"未到店","group":"訂單與付款"},"v5_status_unknown":{"default":"請聯絡店家確認","group":"訂單與付款"},"v5_bank_account":{"default":"帳號","group":"訂單與付款"},"v5_bank_name":{"default":"銀行","group":"訂單與付款"},"v5_bank_holder":{"default":"戶名","group":"訂單與付款"},"v5_payment_title":{"default":"訂單與付款","group":"訂單與付款"},"v5_report_confirm":{"default":"回報不代表付款已確認。","group":"訂單與付款"},"v5_active_order":{"default":"已保留原訂單連結，可重新開啟查詢。","group":"訂單與付款"}};
+header h2, footer p, .line-copy{overflow-wrap:anywhere}.v4-block{overflow-wrap:anywhere}.v4-gallery img{background:#f7eee4}.v6-preview-note{padding:12px;background:#fff1d8;color:#80502d;text-align:center;font-size:13px}
+.v14-summary{font-size:14px;font-weight:600;margin-bottom:10px;overflow-wrap:anywhere}.v14-services{margin:12px 0 16px;padding:14px 16px;border:1px solid #e5d6c6;border-radius:15px;background:#fffcf8}.v14-services h3{font-size:16px;margin:0 0 6px;color:var(--accent)}.v14-services .v4-check{margin:0}.v14-services li{overflow-wrap:anywhere;font-size:14px}.v14-services li:before{flex:none}.v14-cta{width:100%;padding:13px;font-weight:700;border-radius:12px;margin:8px 0}.v14-pay-preview{margin:12px 0 0;padding-top:10px;border-top:1px solid #e5d6c6;font-size:14px;overflow-wrap:anywhere}.v14-pay-preview .v14-amount{display:block;color:#493b30;font-weight:650}#v4Per{margin-top:6px}#v4TotalLabel{margin-top:4px}#v4Services:empty{display:none}#reserve{scroll-margin-top:12px} .result .avg,.result .total{overflow-wrap:anywhere}@media(max-width:380px){.result{padding:16px 10px}.avg{font-size:32px}.total{font-size:25px}.hours{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#v18LineStep{padding:14px;border:1px solid #b8d9bf;border-radius:14px;background:#f1f9f2;white-space:normal}#v18LineStep h3{margin:0}#v18LineStep a:not([hidden]){display:block;text-align:center;background:#167340;color:white;border-radius:10px;padding:10px;margin-top:8px;text-decoration:none}#v18LineStep pre{background:white;padding:10px;border-radius:8px}#v18LineStep button{width:100%}
+/* V36: responsive touch layout; no booking or policy changes. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{width:100%;min-width:0}input,select,textarea{min-width:0;max-width:100%}
+input[type=date]{display:block;min-height:44px;max-width:100%;min-width:0}
+button,select,#moreHours summary{min-height:44px}#agree{width:20px!important;height:20px;vertical-align:middle;margin:0 6px 0 0}
+#v5Lookup button{min-height:44px;max-width:100%;overflow-wrap:anywhere}
+#v18LineStep a:not([hidden]),#v25ExceptionOpen:not([hidden]){min-height:44px;display:flex;align-items:center;justify-content:center}
+#v18LineText{white-space:pre-wrap;overflow-wrap:anywhere}#receipt{overflow-wrap:anywhere}
+@media (max-width:600px){input:not([type=checkbox]),select,textarea{font-size:max(16px,1em)}main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}}
+
+/* V37: local fallback and optional LINE QR */
+#v37CopyPanel{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);z-index:1000;padding:16px 16px max(16px,env(safe-area-inset-bottom));background:#fff;border:2px solid #b95d28;border-radius:12px 12px 0 0;box-shadow:0 -4px 24px #0003;max-height:85vh;overflow:auto;color:#382b25}
+#v37CopyPanel textarea{width:100%;font-size:16px;min-height:88px;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
+.v37Qr canvas{display:block;width: min(100%,240px);height:auto;margin:10px auto;image-rendering:pixelated;background:white}
+.v37Qr summary{cursor:pointer;min-height:44px;padding:10px 0;overflow-wrap:anywhere}
+</style></head><body><main><header><img id="v4Logo" class="v4-logo" alt="品牌標誌" hidden><h1 id="brandName">慢慢來・貓貓來</h1><div class="english" id="v4English">PRIVATE CAT SPACE</div><h2 id="v4Title">專屬於你的療癒時光 🐾</h2><div class="muted" id="v4Description">選擇人數與時間，即時查看含飲品的包場費用</div><div class="offer" id="v4Promotion">人越多越優惠 · 待越久越划算</div></header><div id="v4Announcement"></div><section id="v5Lookup"><details><summary data-copy="v5_find">找回我的訂單</summary><label for="v5LinkInput" data-copy="v5_paste">貼上專屬訂單連結</label><input id="v5LinkInput" type="text" autocomplete="off" spellcheck="false"><button type="button" id="v12Resume" data-copy="v12_resume" hidden>開啟本次瀏覽器最近的訂單</button><button type="button" id="v16Recover" data-copy="v16_recover" hidden>查詢上一筆未確認的預約</button><button type="button" id="v5Open" data-copy="v5_open">開啟訂單</button></details></section><hr><label for="people" data-copy="static_people">今天有幾位朋友呢？</label><select id="people"></select><label data-copy="static_1">想享受多久的專屬時光？</label><div class="hours" id="hours"></div><details id="moreHours" hidden><summary id="moreHoursLabel" data-copy="static_moreHoursLabel">更多包場時數</summary><div class="hours" id="extraHours"></div></details><section class="result" aria-live="polite"><div class="v14-summary" id="v14GroupSummary"></div><div class="muted" id="v4AvgLabel">平均每人每小時 · 含飲品</div><div class="avg" id="avg"></div><hr id="v4AvgDivider"><div class="muted" id="v4TotalLabel">私人包場總價 · 含飲品</div><div class="total" id="total"></div><div class="muted" id="v4Per" hidden></div><div class="saving" id="saving"></div><div class="v14-pay-preview" id="v4Deposit" hidden><span class="v14-amount" id="v14DepositAmount"></span><span id="v14BalanceAmount"></span></div></section><div class="muted" id="note"></div><div id="v4Services"></div><button type="button" id="v14CTA" class="active v14-cta" data-copy="v14_cta" hidden>選擇我的包場時段</button><button id="copy" data-copy="static_copy">複製包場方案</button><details id="v4TotalTable"><summary data-copy="static_4">查看完整包場總價</summary><div class="scroll"><table id="totals"></table></div><p class="muted" data-copy="static_5">以上為包場總價，單位為新台幣。</p></details><details id="v4RateTable"><summary data-copy="static_6">查看完整收費標準</summary><div class="scroll"><table><thead><tr><th data-copy="static_7">人數</th><th data-copy="static_8">第一小時</th><th data-copy="static_9">第二小時</th><th data-copy="static_10">第三小時起</th></tr></thead><tbody id="rates"></tbody></table></div><p class="muted" data-copy="static_11">以上皆為每人每小時收費，依各小時費率分段累計。最低計費人數依最新設定為準。</p></details><hr><div id="v4Blocks"></div><div id="publicContent"></div><p id="message" role="status" data-copy="loading">正在讀取最新收費設定…</p><section id="reserve" hidden><h2 data-copy="static_12">預約專屬時光</h2><label for="date" data-copy="static_date">日期</label><input id="date" type="date"><label for="slot" data-copy="static_slot">可預約時段</label><select id="slot"></select><button id="search" data-copy="static_search">查詢時段</button><form id="bookingForm"><label for="name" data-copy="static_name">姓名</label><input id="name" required maxlength="100" autocomplete="name"><label for="phone" data-copy="static_phone">手機</label><input id="phone" required type="tel" autocomplete="tel" maxlength="20"><label for="memo" data-copy="static_memo">備註（選填）</label><textarea id="memo" maxlength="1000"></textarea><p id="v4Notice" style="white-space:pre-wrap" hidden></p><p id="policy"></p><p id="deposit"></p><label><input id="agree" type="checkbox" required style="width:auto"> <span data-copy="agree">我已確認金額及預約政策</span></label><button class="active" id="submitBooking" data-copy="static_submitBooking">確認預約</button></form></section><section id="payment" hidden><h2 data-copy="v5_payment_title">訂單與付款</h2><p id="receipt" style="white-space:pre-wrap"></p><p id="v5Countdown" aria-live="off"></p><p id="v26DeadlineNotice" data-copy="v26_deadline_notice" hidden>請於付款期限內完成銀行轉帳及末五碼回報，系統才會持續保留您的預約時段。</p><button type="button" id="v5CopyLink" data-copy="v5_link">複製專屬訂單連結</button><p class="muted" data-copy="v5_link_notice">請自行保存此連結。持有連結者可查看訂單及回報付款，請勿公開分享。</p><button type="button" id="v5CopyAmount" data-copy="v5_copy_amount">複製訂金金額</button><p id="v4PaymentNotice" style="white-space:pre-wrap" hidden></p><button id="v4CopyBank" type="button" data-copy="static_v4CopyBank">複製銀行帳號</button><label for="last5" data-copy="static_last5">轉帳末五碼</label><input id="last5" inputmode="numeric" maxlength="5" pattern="[0-9]{5}"><button id="report" data-copy="static_report">回報付款</button><section id="v18LineStep" hidden class="v4-block v18-line"><h3 data-copy="v18_line_title">下一步｜加入官方 LINE 並回傳訂位資訊</h3><p data-copy="v18_line_help">請加入官方 LINE，複製下方訂位資訊並傳送給店家，方便我們確認訂位及後續聯繫。</p><pre id="v18LineText" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit"></pre><button type="button" id="v18LineCopy" data-copy="v18_line_copy">複製訂位資訊</button><a id="v18LineOpen" target="_blank" rel="noopener noreferrer" data-copy="v18_line_open" hidden>開啟官方 LINE</a><details class="v37Qr" id="v37LineQr" hidden><summary data-copy="v37_qr_title">使用電腦？掃描 QR Code 加入官方 LINE</summary><canvas hidden role="img"></canvas><p hidden data-copy="v37_qr_fail">無法顯示 QR Code，請使用上方官方 LINE 連結。</p></details><p id="v18LineMissing" data-copy="v18_line_missing" hidden>官方 LINE 連結暫時無法使用，請透過店家已公告的聯絡方式聯繫。</p><p class="muted" data-copy="v18_line_note">請務必實際傳送訊息，僅加入好友或開啟 LINE 不代表已完成聯繫。</p></section><section id="v25Exception" hidden class="v4-block"><details id="v26ExceptionDetails"><summary id="v26ExceptionTitle"></summary><p id="v26ExceptionHelp"></p><pre id="v25ExceptionText" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit"></pre><button type="button" id="v25ExceptionCopy" data-copy="v18_line_copy">複製訂位資訊</button><a id="v25ExceptionOpen" target="_blank" rel="noopener noreferrer" data-copy="v18_line_open" hidden>開啟官方 LINE</a><details class="v37Qr" id="v37ExceptionQr" hidden><summary data-copy="v37_qr_title">使用電腦？掃描 QR Code 加入官方 LINE</summary><canvas hidden role="img"></canvas><p hidden data-copy="v37_qr_fail">無法顯示 QR Code，請使用上方官方 LINE 連結。</p></details><p id="v25ExceptionMissing" data-copy="v18_line_missing" hidden>官方 LINE 連結暫時無法使用，請透過店家已公告的聯絡方式聯繫。</p></details></section><button id="status" data-copy="static_status">查詢訂單狀態</button><button type="button" id="v5New" data-copy="v5_new">返回包場試算</button></section><div class="line-contact"><a id="line" hidden rel="noopener noreferrer" aria-label="透過官方 LINE 聯絡慢慢來・貓貓來"><span class="line-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path fill="white" d="M16 4C8.8 4 3 8.8 3 14.7c0 5.3 4.6 9.7 10.8 10.5l-.6 3.1c-.1.7.4 1 1 .6 2.6-1.4 7.1-4.3 10-7.2 3.1-3 4.8-4.8 4.8-7C29 8.8 23.2 4 16 4Z"/><text x="16" y="17" text-anchor="middle" font-size="7.4" font-weight="800" font-family="Arial,sans-serif" fill="#06c755">LINE</text></svg></span><span class="line-copy"><strong data-copy="static_25">官方 LINE｜聯絡我們</strong><small data-copy="static_26">包場諮詢・預約問題</small></span><span class="line-arrow" aria-hidden="true">›</span></a></div><hr><footer><h3 id="v4FooterTitle">慢慢來 · 今天不趕時間</h3><p class="muted" id="v4Adoption" style="white-space:pre-wrap">這裡的貓孩子都在找家<br>你也能在這裡遇見命定貓貓 🐾</p><p class="tag" id="v4FooterTag">整個空間只屬於你們</p></footer></main><aside id="v37CopyPanel" hidden aria-label="手動複製" role="region"><label id="v37CopyLabel" for="v37CopyValue"></label><textarea id="v37CopyValue" readonly autocomplete="off" autocapitalize="off" spellcheck="false" rows="3"></textarea><button type="button" id="v37CopyClose" data-copy="v37_copy_close">關閉</button></aside><script>
+const $=id=>document.getElementById(id),fmt=x=>Number(x).toLocaleString('en-US');let c,h,order,busy=false;let v12SlotSeq=0,v12SlotContext=null,v12Locked=false,v12Uncertain=false;const base='https://zrvjipgxauoibnrfmmvr.supabase.co/rest/v1/rpc/',key='sb_publishable_7RoDf8t9Q53TaJmSKolK9A_ydY4TUS7';
+async function rpc(n,p={}){let r=await fetch(base+n,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(p)});let v=await r.json();if(!r.ok)throw Error(v.message||'連線失敗');return v}function msg(t){$('message').textContent=t}function err(e){msg(({POLICY_CHANGED_RELOAD:copyText('v28_policy_changed'),TIME_SLOT_UNAVAILABLE:copyText('v29_slot_unavailable'),'Time slot unavailable':copyText('v29_slot_unavailable'),'Time slot already reserved':copyText('v29_slot_unavailable'),PRICE_CHANGED:copyText('price_changed'),EXISTING_PENDING_BOOKING:copyText('pending_exists'),TRY_LATER:copyText('try_later'),BOOKING_CLOSED:copyText('booking_closed'),INVALID_PHONE:copyText('invalid_phone'),BOOKING_NOT_FOUND_OR_EXPIRED:copyText('expired_error')})[e.message]||copyText('generic_error'))}function v28Policy(x){const out={};for(const [k,max] of Object.entries({cancellation_hours:8760,early_refund_percent:100,late_refund_percent:100,free_reschedule_count:100,reschedule_notice_hours:8760})){const v=x?.[k];if(!Number.isSafeInteger(v)||v<0||v>max)throw Error('V28_POLICY_CONFIG');out[k]=v}if(out.late_refund_percent>out.early_refund_percent)throw Error('V28_POLICY_CONFIG');return out}
+function v28PolicyText(x){const p=v28Policy(x);const k=p.reschedule_notice_hours===0?'v28_reschedule_notice':'v28_reschedule_advance';return `${copyText('policy_heading')}：距開始至少 ${p.cancellation_hours} 小時，訂金退還 ${p.early_refund_percent}%；不足則退還 ${p.late_refund_percent}%。`+' '+copyText(k).replaceAll('{count}',String(p.free_reschedule_count)).replaceAll('{hours}',String(p.reschedule_notice_hours))+' '+copyText('v28_late_reschedule')}
+function v12Config(x){
+ const int=(v,min,max)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
+ if(!x||!Array.isArray(x.rules)||!int(x.min_people,1,1000)||!int(x.max_people,x.min_people,1000)||!int(x.charge_people,1,1000)||!int(x.min_hours,1,168)||!int(x.max_hours,x.min_hours,168)||!int(x.deposit_percent,0,100))throw Error('V12_CONFIG');
+ for(const r of x.rules){if(!int(r.min_people,1,1000)||(r.max_people!=null&&!int(r.max_people,r.min_people,1000))||![r.first_hour,r.second_hour,r.additional_hour].every(v=>int(v,0,100000000)))throw Error('V12_CONFIG');}
+ for(let p=x.min_people;p<=x.max_people;p++){let k=Math.max(x.charge_people,p);if(x.rules.filter(r=>k>=r.min_people&&(r.max_people==null||k<=r.max_people)).length!==1)throw Error('V12_CONFIG');}
+}
+function price(p,t){let k=Math.max(c.charge_people,p),r=c.rules.find(r=>k>=r.min_people&&(r.max_people==null||k<=r.max_people));let n=k*(r.first_hour+(t>=2?r.second_hour:0)+Math.max(0,t-2)*r.additional_hour);if(!Number.isSafeInteger(n)||n<0)throw Error('V12_CONFIG');return n}
+function quote(){let total=price(+$('people').value,h),deposit=Math.ceil(total*c.deposit_percent/100);return {total,deposit}}
+function clearSlots(){++v12SlotSeq;v12SlotContext=null;$('slot').replaceChildren(new Option(copyText('slot_prompt'),''));$('agree').checked=false}
+function v12Context(){return JSON.stringify([$('date').value,h,+$('people').value])}
+function v12Lock(){v12Locked=true;const items=[...document.querySelectorAll('#people,#hours button,#extraHours button,#reserve input,#reserve select,#reserve textarea,#reserve button,#v5Open,#v12Resume,#v16Recover,#v5New,#status,#last5,#report,#v14CTA')].map(e=>[e,e.disabled]);for(const [e] of items)e.disabled=true;return ()=>{for(const [e,d] of items)e.disabled=d;v12Locked=false;$('submitBooking').disabled=v12Uncertain;v16Sync();if(order)v5PaymentVisibility(Boolean(v5Current?.payable&&v5Remaining()>0));};}
+function v12Saved(){try{return v5Credentials(JSON.parse(sessionStorage.getItem('catOrder')))}catch{return null}}
+function v12ResumeVisibility(){$('v12Resume').hidden=!v12Saved()}
+function render(){let p=+$('people').value,k=Math.max(c.charge_people,p),r=c.rules.find(r=>k>=r.min_people&&(r.max_people==null||k<=r.max_people)),{total,deposit}=quote(),saving=k*h*r.first_hour-total;$('avg').textContent=v14Average(total,p*h);$('v14GroupSummary').textContent=copyText('v14_group_summary').replaceAll('{people}',String(p)).replaceAll('{hours}',String(h));$('total').textContent='NT$ '+fmt(total);$('saving').textContent=saving>0?copyText('saving')+' '+fmt(saving)+' 元':'';renderV4Quote(total,deposit,p);$('note').textContent=p<k?copyText('min_charge')+'：'+k+' 人':p>20?copyText('large_group'):'';for(let b of document.querySelectorAll("#hours button, #extraHours button")){b.classList.toggle('active',+b.dataset.h===h);b.setAttribute('aria-pressed',+b.dataset.h===h)}$('moreHoursLabel').textContent=h>5?copyText('more_selected').replaceAll('{hours}',String(h)):copyText('static_moreHoursLabel');$('deposit').textContent=`${copyText('quote_total')} NT$ ${fmt(total)}｜${copyText('quote_deposit')} NT$ ${fmt(deposit)}｜${copyText('quote_balance')} NT$ ${fmt(total-deposit)}`;let ts=Array.from({length:Math.min(c.max_hours-c.min_hours+1,5)},(_,i)=>c.min_hours+i);let html='<thead><tr><th>人數</th>'+ts.map(t=>'<th>'+t+'H</th>').join('')+'</tr></thead><tbody>';for(let i=c.min_people;i<=Math.min(c.max_people,100);i++){html+='<tr><td>'+i+'人</td>';for(let t of ts)html+='<td'+(i===p&&t===h?' class="selected"':'')+'>'+fmt(price(i,t))+'</td>';html+='</tr>'}$('totals').innerHTML=html+'</tbody>';clearSlots()}
+function v29DateAllowed(d,x){return d>=datePlus(Math.max(1,Number(x?.min_days)||1))||(x?.same_day_enabled===true&&d===datePlus(0))}
+function v29MinDays(x){return x?.same_day_enabled===true?0:Math.max(1,Number(x?.min_days)||1)}
+function datePlus(n){let d=new Date(new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'})+'T12:00:00+08:00');d.setTime(d.getTime()+n*86400000);return d.toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'})}function dt(x){return new Date(x).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})}function showOrder(){if(!order)return; $('last5').value='';$('payment').hidden=false;$('reserve').hidden=true;v14SyncCTA();v5Refresh();}
+let v46Offer=null;const v46Keys=["booking_v2_display_options", "booking_v2_services", "booking_v2_service_title", "booking_v2_price_suffix", "booking_v2_title", "booking_v2_description", "booking_v2_promotion", "booking_v2_notice", "booking_v2_payment_notice", "booking_v2_faq"];function v46FromPublic(a){if(!a||!Array.isArray(a.content))return null;const rows={};for(const x of a.content){if(v46Keys.includes(x.content_key)){if(typeof x.content!=="string"||Object.hasOwn(rows,x.content_key))return null;rows[x.content_key]=x.content}}return {version:46,rows}}
+async function init(){try{c=await rpc('customer_config_v28');v12Config(c);v28Policy(c);let publicData=null;try{publicData=await rpc('get_public_website_content');v46Offer=v46FromPublic(publicData);const row=publicData?.content?.find(x=>x.content_key==='booking_v2_display_options');if(row)applyCopy(v4Parse(row.content,{}))}catch(e){}for(let p=c.min_people;p<=c.max_people;p++)$('people').add(new Option(p===1?'1 人・'+copyText('single_person'):p+' 人',p));$('people').value=String(Math.max(c.min_people,Math.min(2,c.max_people)));h=c.min_hours;for(let t=c.min_hours;t<=c.max_hours;t++){let b=document.createElement('button');b.textContent=t+'H';b.dataset.h=t;b.onclick=()=>{h=t;render()};$(t<=5?'hours':'extraHours').append(b)}$('moreHours').hidden=!$('extraHours').children.length;if(h>5)$('moreHours').open=true;$('rates').innerHTML=c.rules.map(r=>'<tr><td>'+r.min_people+(r.max_people==null?' 人以上':r.max_people===r.min_people?' 人':'～'+r.max_people+' 人')+'</td>'+[r.first_hour,r.second_hour,r.additional_hour].map(v=>'<td>$'+fmt(v)+'</td>').join('')+'</tr>').join('');$('people').onchange=render;render();$('date').min=datePlus(v29MinDays(c));$('date').max=datePlus(c.max_days);$('date').value=$('date').min;$('date').onchange=clearSlots;$('slot').onchange=()=>$('agree').checked=false;$('policy').textContent=v28PolicyText(c);if(c.line_url&&/^https:\/\/(lin\.ee|line\.me)\//.test(c.line_url)){$('line').href=c.line_url;$('line').hidden=false} $('reserve').hidden=!c.enabled;v14SyncCTA();v14RenderServices(null);msg(c.enabled?'':copyText('closed'));try{let a=publicData;if(!a)throw Error('content');applyV4(a);for(let v of a.content||[]){if(v.content_key.startsWith('booking_v2_'))continue;let p=document.createElement('p');p.style.whiteSpace='pre-wrap';p.textContent=v.display_name+'\n'+v.content;$('publicContent').append(p)}}catch(e){} }catch(e){c=null;$('reserve').hidden=true;v14SyncCTA();msg(copyText(e.message==='V12_CONFIG'?'v12_bad_config':'load_error'));$('copy').disabled=true}}
+$('copy').onclick=async()=>{if(!c)return;let s=`${$('brandName').textContent}\n${$('people').value}人／${h}小時\n${copyText('total_label')}${v4Suffix?" · "+v4Suffix:""}：NT$ ${fmt(quote().total)}`;await v37Copy(s,'quote','copied','copy_prompt')};
+$('search').onclick=async()=>{if(v12Locked||!c?.enabled)return;let d=$('date').value,t=h;clearSlots();let seq=v12SlotSeq,ctx=v12Context();if(!d||!$('date').checkValidity())return;if(!v29DateAllowed(d,c)){msg(copyText('no_slots'));return}msg(copyText('v12_querying'));try{let rows=await rpc('customer_slots',{p_date:d,p_hours:t});if(seq!==v12SlotSeq||ctx!==v12Context())return;let seen=new Set();for(let r of rows){if(!Number.isFinite(Date.parse(r.slot_start))||!Number.isFinite(Date.parse(r.slot_end))||Date.parse(r.slot_end)<=Date.parse(r.slot_start)||seen.has(r.slot_start))continue;seen.add(r.slot_start);$('slot').add(new Option(dt(r.slot_start)+' ～ '+dt(r.slot_end),r.slot_start))}v12SlotContext=ctx;msg(seen.size?copyText('choose_slot'):copyText('no_slots'))}catch(e){if(seq===v12SlotSeq)err(e)}};
+$('bookingForm').onsubmit=async e=>{e.preventDefault();if(busy||v12Locked||v12Uncertain||!c?.enabled||order)return;if(!v46Offer){msg('無法確認目前服務內容，請重新整理後再預約。');return}if(!$('slot').value||v12SlotContext!==v12Context()||!$('agree').checked||!$('bookingForm').checkValidity()){msg(copyText('v12_review_quote'));return}const fresh=!v16Key;if(!v16Persist()){v16Sync();msg(copyText('v16_storage_error'));return}busy=true;const unlock=v12Lock();try{let q=quote();const r=await rpc('customer_reserve_v46',{p_request:v16Key,p_name:$('name').value,p_phone:$('phone').value,p_people:+$('people').value,p_hours:h,p_start:$('slot').value,p_expected_total:q.total,p_expected_deposit:q.deposit,p_expected_policy:v28Policy(c),p_expected_offer:v46Offer,p_note:$('memo').value});v16Accept(r);msg(copyText(r.replayed?'v16_recovered':'reserved'))}catch(e){if(e.message==='SERVICE_CONTENT_CHANGED'&&fresh){v16Clear();clearSlots();v46Offer=null;msg('服務內容已更新，請重新整理並確認新內容後再預約。');return}if(['POLICY_CHANGED_RELOAD','PRICE_CHANGED','BOOKING_CLOSED','BOOKING_NOT_FOUND_OR_EXPIRED','EXISTING_PENDING_BOOKING','INVALID_PHONE','TRY_LATER','TIME_SLOT_UNAVAILABLE','Time slot unavailable','Time slot already reserved'].includes(e.message)&&fresh){v16Clear();clearSlots();err(e)}else{v12Uncertain=true;msg(copyText('v12_uncertain'))}}finally{busy=false;unlock()}};
+const v17ReportPending=new Set();
+function v17ReportKey(id){return 'catReportV17:'+id}
+function v17ReportMarked(id){if(!id)return false;if(v17ReportPending.has(id))return true;try{return sessionStorage.getItem(v17ReportKey(id))==='1'}catch{return false}}
+function v17MarkReport(id,on){if(on)v17ReportPending.add(id);else v17ReportPending.delete(id);try{if(on)sessionStorage.setItem(v17ReportKey(id),'1');else sessionStorage.removeItem(v17ReportKey(id))}catch{}}
+function v17ReportNote(id){return v17ReportMarked(id)?'\n'+copyText('v17_report_unknown'):''}
+$('report').onclick=async()=>{if(v12Locked)return;v37ClearCopy();if(!order||!v5Current?.payable||v5Remaining()<=0||!/^\d{5}$/.test($('last5').value)){msg(copyText('last5_error'));return} if($('report').disabled||v17ReportMarked(order.id))return;const z=v5Credentials(order),last5=$('last5').value,unlock=v12Lock();v17MarkReport(z.id,true);v5PaymentVisibility(false);try{await rpc('customer_report',{p_id:z.id,p_token:z.token,p_last5:last5})}catch(e){}finally{try{await v5Refresh();msg(copyText(v17ReportMarked(z.id)?'v17_report_unknown':v5Current?.status==='pending_review'?'reported':'v17_report_checked'))}finally{unlock()}}};$('status').onclick=()=>{if(!v12Locked)v5Refresh()};
+const copyRegistry={"static_people":{"default":"今天有幾位朋友呢？","group":"價格與聯絡"},"static_1":{"default":"想享受多久的專屬時光？","group":"價格與聯絡"},"static_moreHoursLabel":{"default":"更多包場時數","group":"價格與聯絡"},"static_copy":{"default":"複製包場方案","group":"價格與聯絡"},"static_4":{"default":"查看完整包場總價","group":"價格與聯絡"},"static_5":{"default":"以上為包場總價，單位為新台幣。","group":"價格與聯絡"},"static_6":{"default":"查看完整收費標準","group":"價格與聯絡"},"static_7":{"default":"人數","group":"價格與聯絡"},"static_8":{"default":"第一小時","group":"價格與聯絡"},"static_9":{"default":"第二小時","group":"價格與聯絡"},"static_10":{"default":"第三小時起","group":"價格與聯絡"},"static_11":{"default":"以上皆為每人每小時收費，依各小時費率分段累計。最低計費人數依最新設定為準。","group":"價格與聯絡"},"static_12":{"default":"預約專屬時光","group":"預約與介面"},"static_date":{"default":"日期","group":"預約與介面"},"static_slot":{"default":"可預約時段","group":"預約與介面"},"static_search":{"default":"查詢時段","group":"預約與介面"},"static_name":{"default":"姓名","group":"預約與介面"},"static_phone":{"default":"手機","group":"預約與介面"},"static_memo":{"default":"備註（選填）","group":"預約與介面"},"static_submitBooking":{"default":"確認預約","group":"預約與介面"},"static_20":{"default":"訂金付款","group":"預約與介面"},"static_v4CopyBank":{"default":"複製銀行帳號","group":"預約與介面"},"static_last5":{"default":"轉帳末五碼","group":"預約與介面"},"static_report":{"default":"回報付款","group":"預約與介面"},"static_status":{"default":"查詢訂單狀態","group":"預約與介面"},"static_25":{"default":"官方 LINE｜聯絡我們","group":"價格與聯絡"},"static_26":{"default":"包場諮詢・預約問題","group":"價格與聯絡"},"agree":{"default":"我已確認金額及預約政策","group":"預約與介面"},"slot_prompt":{"default":"請先查詢時段","group":"動態提示與標題"},"more_selected":{"default":"更多包場時數（已選 {hours}H）","group":"動態提示與標題"},"saving":{"default":"已享時數優惠","group":"動態提示與標題"},"min_charge":{"default":"最低計費人數","group":"動態提示與標題"},"large_group":{"default":"超過20人請先洽詢空間安排。","group":"動態提示與標題"},"single_person":{"default":"單人獨享","group":"動態提示與標題"},"avg_label":{"default":"平均每人每小時","group":"動態提示與標題"},"total_label":{"default":"私人包場總價","group":"動態提示與標題"},"per_label":{"default":"平均每人","group":"動態提示與標題"},"faq_title":{"default":"常見問題","group":"動態提示與標題"},"gallery_title":{"default":"空間一覽","group":"動態提示與標題"},"gallery_alt":{"default":"店內環境","group":"動態提示與標題"},"address_title":{"default":"店家地址","group":"動態提示與標題"},"transport_title":{"default":"交通方式","group":"動態提示與標題"},"maps_link":{"default":"查看 Google Maps","group":"動態提示與標題"},"instagram_link":{"default":"追蹤 Instagram","group":"動態提示與標題"},"loading":{"default":"正在讀取最新收費設定…","group":"動態提示與標題"},"closed":{"default":"目前尚未開放線上預約。","group":"動態提示與標題"},"load_error":{"default":"暫時無法讀取最新價格，請稍後重新整理。","group":"動態提示與標題"},"copied":{"default":"已複製包場方案","group":"動態提示與標題"},"copy_prompt":{"default":"請複製包場方案","group":"動態提示與標題"},"choose_slot":{"default":"請選擇時段","group":"動態提示與標題"},"no_slots":{"default":"此日沒有可預約時段。","group":"動態提示與標題"},"require_slot":{"default":"請先選擇時段","group":"動態提示與標題"},"reserved":{"default":"已保留時段，請依期限完成付款及回報。","group":"動態提示與標題"},"last5_error":{"default":"請輸入五位數字","group":"動態提示與標題"},"reported":{"default":"已回報，等待店家核對。","group":"動態提示與標題"},"bank_copied":{"default":"已複製銀行帳號","group":"動態提示與標題"},"bank_copy_error":{"default":"請手動複製上方銀行帳號","group":"動態提示與標題"},"price_changed":{"default":"價格已更新，請重新整理後確認。","group":"動態提示與標題"},"pending_exists":{"default":"已有待付款預約，請完成原訂單或聯絡店家。","group":"動態提示與標題"},"try_later":{"default":"目前預約繁忙，請稍後再試。","group":"動態提示與標題"},"booking_closed":{"default":"目前尚未開放預約。","group":"動態提示與標題"},"invalid_phone":{"default":"請確認電話格式。","group":"動態提示與標題"},"expired_error":{"default":"付款期限已過或已回報，請查詢訂單狀態或聯絡店家。","group":"動態提示與標題"},"generic_error":{"default":"操作未完成，請重新查詢或聯絡店家。","group":"動態提示與標題"},"payment_reminder":{"default":"如有付款疑問，請聯絡店家。","group":"動態提示與標題"},"line_aria":{"default":"透過官方 LINE 聯絡我們","group":"動態提示與標題"},"status_intro":{"default":"訂單狀態","group":"動態提示與標題"},"policy_heading":{"default":"取消政策","group":"動態提示與標題"},"order_heading":{"default":"訂單資訊","group":"動態提示與標題"},"v5_find":{"default":"找回我的訂單","group":"訂單與付款"},"v5_link":{"default":"複製專屬訂單連結","group":"訂單與付款"},"v5_link_notice":{"default":"請自行保存此連結。持有連結者可查看訂單及回報付款，請勿公開分享。","group":"訂單與付款"},"v5_paste":{"default":"貼上專屬訂單連結","group":"訂單與付款"},"v5_open":{"default":"開啟訂單","group":"訂單與付款"},"v5_invalid":{"default":"無法開啟訂單，請確認完整連結或聯絡店家。","group":"訂單與付款"},"v5_loading":{"default":"正在確認訂單最新狀態…","group":"訂單與付款"},"v5_copied":{"default":"已複製","group":"訂單與付款"},"v5_copy_amount":{"default":"複製訂金金額","group":"訂單與付款"},"v5_total":{"default":"包場總額","group":"訂單與付款"},"v5_deposit":{"default":"應付訂金","group":"訂單與付款"},"v5_paid":{"default":"已確認收款","group":"訂單與付款"},"v5_balance":{"default":"尚未支付","group":"訂單與付款"},"v5_refunded":{"default":"已退款","group":"訂單與付款"},"v5_refund_due":{"default":"待處理退款","group":"訂單與付款"},"v5_deadline":{"default":"付款及回報期限","group":"訂單與付款"},"v5_countdown":{"default":"剩餘付款時間","group":"訂單與付款"},"v5_expired":{"default":"已過付款期限，請勿轉帳。若已轉帳請聯絡店家。","group":"訂單與付款"},"v5_bank_note":{"default":"以下為店家目前提供的付款資訊；如與原訂單指示不同，請先聯絡店家。","group":"訂單與付款"},"v5_no_bank":{"default":"目前無法提供付款資訊，請聯絡店家。","group":"訂單與付款"},"v5_review":{"default":"已回報付款，等待店家確認實際入帳。","group":"訂單與付款"},"v5_new":{"default":"返回包場試算","group":"訂單與付款"},"v5_copy_fail":{"default":"請長按複製以下內容","group":"訂單與付款"},"v5_status":{"default":"訂單狀態","group":"訂單與付款"},"v5_time":{"default":"包場時間","group":"訂單與付款"},"v5_status_pending_payment":{"default":"待付款","group":"訂單與付款"},"v5_status_pending_review":{"default":"待核帳","group":"訂單與付款"},"v5_status_confirmed":{"default":"已確認","group":"訂單與付款"},"v5_status_completed":{"default":"已完成","group":"訂單與付款"},"v5_status_cancelled":{"default":"已取消","group":"訂單與付款"},"v5_status_expired":{"default":"已逾期","group":"訂單與付款"},"v5_status_no_show":{"default":"未到店","group":"訂單與付款"},"v5_status_unknown":{"default":"請聯絡店家確認","group":"訂單與付款"},"v5_bank_account":{"default":"帳號","group":"訂單與付款"},"v5_bank_name":{"default":"銀行","group":"訂單與付款"},"v5_bank_holder":{"default":"戶名","group":"訂單與付款"},"v5_payment_title":{"default":"訂單與付款","group":"訂單與付款"},"v5_report_confirm":{"default":"回報不代表付款已確認。","group":"訂單與付款"},"v5_active_order":{"default":"已保留原訂單連結，可重新開啟查詢。","group":"訂單與付款"},"quote_total":{"default":"總價","group":"價格與聯絡"},"quote_deposit":{"default":"訂金","group":"價格與聯絡"},"quote_balance":{"default":"尾款","group":"價格與聯絡"},"v12_resume":{"default":"開啟本次瀏覽器最近的訂單","group":"訂單與付款"},"v12_saved":{"default":"已返回試算；可從找回我的訂單開啟最近的訂單，請仍保存專屬連結。","group":"訂單與付款"},"v12_querying":{"default":"正在查詢可預約時段…","group":"預約與介面"},"v12_review_quote":{"default":"請確認所選日期、時段及金額，並勾選同意政策。","group":"預約與介面"},"v12_uncertain":{"default":"未能確認預約結果，請勿重複送出或直接轉帳。先查詢原訂單或聯絡店家。","group":"預約與介面"},"v12_bad_config":{"default":"目前收費設定需要店家確認，暫時無法預約。","group":"預約與介面"},"v12_refresh_quote":{"default":"訂位資訊可能已變更，請重新整理、查詢時段並確認金額。","group":"預約與介面"},"v14_cta":{"default":"選擇我的包場時段","group":"價格與聯絡"},"v14_approx":{"default":"約","group":"價格與聯絡"},"v14_group_summary":{"default":"{people} 人包場・{hours} 小時","group":"價格與聯絡"},"v16_recover":{"default":"查詢上一筆未確認的預約","group":"訂單與付款"},"v16_not_found":{"default":"目前尚未查到該筆訂單。如需再次送出，請重新確認原本的預約資料；系統會沿用同一筆預約識別碼，若原訂單已成立將開啟原訂單。","group":"訂單與付款"},"v16_storage_error":{"default":"目前無法安全保留預約識別碼，請確認瀏覽器設定或聯絡店家，暫時不要送出預約。","group":"預約與介面"},"v16_recovered":{"default":"已找回原訂單，請確認訂單內容及付款狀態。","group":"訂單與付款"},"v17_report_unknown":{"default":"付款回報結果尚未確認。請先查詢訂單狀態；若仍顯示待付款，請聯絡店家確認，請勿再次匯款。","group":"訂單與付款"},"v17_report_checked":{"default":"已更新訂單狀態，請確認下方資訊。","group":"訂單與付款"},"v18_line_title":{"default":"下一步｜加入官方 LINE 並回傳訂位資訊","group":"訂單與付款"},"v18_line_help":{"default":"請加入官方 LINE，複製下方訂位資訊並傳送給店家，方便我們確認訂位及後續聯繫。","group":"訂單與付款"},"v18_line_copy":{"default":"複製訂位資訊","group":"訂單與付款"},"v18_line_open":{"default":"開啟官方 LINE","group":"訂單與付款"},"v18_line_note":{"default":"請務必實際傳送訊息，僅加入好友或開啟 LINE 不代表已完成聯繫。","group":"訂單與付款"},"v18_line_missing":{"default":"官方 LINE 連結暫時無法使用，請透過店家已公告的聯絡方式聯繫。","group":"訂單與付款"},"v18_line_message":{"default":"您好，我已回報訂金轉帳，以下是我的訂位資訊：","group":"訂單與付款"},"v25_exception_title":{"default":"已轉帳或付款有疑問？","group":"訂單與付款"},"v25_exception_help":{"default":"若已轉帳、匯款金額有誤或回報結果不明，請勿再次匯款。請將訂位資訊傳給官方 LINE，由店家人工核對。若訂單已逾期或取消，原時段不一定仍可預約。","group":"訂單與付款"},"v25_exception_message":{"default":"您好，我想請店家人工確認這筆訂單的匯款狀況。","group":"訂單與付款"},"v26_deadline_notice":{"default":"請於付款期限內完成銀行轉帳及末五碼回報，系統才會持續保留您的預約時段。","group":"訂單與付款"},"v26_checking":{"default":"付款時間已到，正在確認最新訂單狀態，請勿再次匯款。","group":"訂單與付款"},"v26_check_failed":{"default":"目前無法確認最新訂單狀態，請先查詢訂單，勿再次匯款或重複預約。","group":"訂單與付款"},"v26_expired":{"default":"付款回報期限已結束，請勿再向本筆訂單匯款。如需預約，請重新選擇可預約時段。","group":"訂單與付款"},"v26_elapsed":{"default":"付款回報期限已結束，尚未確認回報成功，請勿再匯款。","group":"訂單與付款"},"v26_expired_title":{"default":"已匯款但尚未完成回報？","group":"訂單與付款"},"v26_expired_help":{"default":"若已匯款但未於期限內完成回報，請勿再次匯款。原時段可能已重新開放，請傳送原訂位資訊至官方 LINE，由店家人工處理。","group":"訂單與付款"},"v26_expired_message":{"default":"您好，我已匯款但未於期限內完成回報，請協助確認以下訂單。","group":"訂單與付款"},"v26_cancel_title":{"default":"訂單已解除，但您已匯款？","group":"訂單與付款"},"v26_cancel_help":{"default":"若本筆訂單已取消但您已匯款，請勿再次匯款。請透過官方 LINE 傳送訂位資訊，由店家人工處理。","group":"訂單與付款"},"v26_cancel_message":{"default":"您好，本筆訂單已取消，但我已匯款，請協助確認。","group":"訂單與付款"},"v26_unknown_title":{"default":"付款回報結果尚未確認？","group":"訂單與付款"},"v26_unknown_help":{"default":"請先使用查詢訂單狀態。若仍未能確認回報，且您已轉帳，請勿再次匯款，可聯繫官方 LINE。","group":"訂單與付款"},"v26_review_note":{"default":"無須重複回報或再次匯款。","group":"訂單與付款"},"v26_rebook":{"default":"重新預約","group":"訂單與付款"},"v26_elapsed_status":{"default":"付款回報期限已結束","group":"訂單與付款"},"v28_reschedule_notice":{"default":"免費改期上限 {count} 次，須於原預約開始前提出，並配合可預約時段。","group":"預約與介面"},"v28_reschedule_advance":{"default":"免費改期上限 {count} 次，須距原預約開始至少 {hours} 小時，並配合可預約時段。","group":"預約與介面"},"v28_late_reschedule":{"default":"不足退款期限改期，不會因此提高原契約可退比例；依法享有的退款權利不受影響。","group":"預約與介面"},"v28_policy_changed":{"default":"預約政策已更新，請重新整理頁面、確認最新政策後再預約。","group":"動態提示與標題"},"v29_slot_unavailable":{"default":"此時段已無法預約，請重新查詢可預約時段。","group":"動態提示與標題"},"v37_copy_close":{"default":"關閉","group":"訂單與付款"},"v37_qr_title":{"default":"使用電腦？掃描 QR Code 加入官方 LINE","group":"訂單與付款"},"v37_qr_fail":{"default":"無法顯示 QR Code，請使用上方官方 LINE 連結。","group":"訂單與付款"},"v37_qr_label":{"default":"官方 LINE 網址 QR Code","group":"訂單與付款"}};
 let customCopy={};
 function copyText(k){const v=customCopy[k];return typeof v==='string'&&v.trim()?v:copyRegistry[k]?.default||''}
 function applyCopy(o){customCopy=o?.copy&&typeof o.copy==='object'?o.copy:{};for(const n of document.querySelectorAll('[data-copy]'))n.textContent=copyText(n.dataset.copy);$('line').setAttribute('aria-label',copyText('line_aria'));let style=o?.style||{};const root=document.documentElement;for(const [key,prop] of Object.entries({accent:'--accent',check:'--check',panel:'--panel',button:'--button'})){if(/^#[0-9a-f]{6}$/i.test(style[key]||''))root.style.setProperty(prop,style[key])}if([14,15,16,17,18].includes(style.font_size))root.style.setProperty('--font-size',style.font_size+'px');if(['left','center'].includes(style.header_align))root.style.setProperty('--header-align',style.header_align);if(o?.show_line===false)$('line').hidden=true;}
 let v4Options={},v4Suffix='含飲品';
 const v4Parse=(s,f)=>{try{return JSON.parse(s)}catch{return f}};
 function v4URL(s){try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null}catch{return null}}
-function renderV4Quote(total,deposit,p){$('v4Per').textContent=copyText('per_label')+' NT$ '+fmt(Math.round(total/p));$('v4Deposit').textContent='訂金 NT$ '+fmt(deposit)+'｜尾款 NT$ '+fmt(total-deposit)}
+function v14Average(total,divisor){const rounded=Math.round(total/divisor);return (total%divisor?copyText('v14_approx')+' ':'')+'NT$ '+fmt(rounded)}
+function renderV4Quote(total,deposit,p){$('v4Per').textContent=copyText('per_label')+' '+v14Average(total,p);$('v14DepositAmount').textContent=copyText('quote_deposit')+' NT$ '+fmt(deposit);$('v14BalanceAmount').textContent=copyText('quote_balance')+' NT$ '+fmt(total-deposit)}
+function v14SyncCTA(){$('v14CTA').hidden=!c?.enabled||!$('payment').hidden||$('reserve').hidden;}
+$('v14CTA').onclick=()=>{if(v12Locked||!c?.enabled||$('reserve').hidden)return;$('reserve').scrollIntoView({block:'start'});$('date').focus({preventScroll:true})};
+function v14RenderServices(map){const container=$('v4Services');container.replaceChildren();if(map===null)return;const title=map.get('service_title')||'',items=map.has('services')?v4Parse(map.get('services'),[]):[];if(!Array.isArray(items))return;const texts=items.filter(x=>x&&x.enabled!==false).map(x=>typeof x==='string'?x:(typeof x.text==='string'?x.text:'')).filter(t=>t.trim());if(!texts.length)return;const section=document.createElement('section');section.className='v14-services';if(title){const heading=document.createElement('h3');heading.textContent=title;section.append(heading)}const list=document.createElement('ul');list.className='v4-check';for(const text of texts){const li=document.createElement('li');li.textContent=text;list.append(li)}section.append(list);container.append(section)}
 function applyV4(a){
  const rows=(a.content||[]).filter(x=>x.content_key.startsWith('booking_v2_'));const map=new Map(rows.map(x=>[x.content_key.slice(11),x.content]));
  // The display-options row is the activation marker. Before first publication, retain original copy.
  if(a.store_name)$('brandName').textContent=a.store_name;
  if(!map.has('display_options'))return;
- const get=k=>map.get(k)||'';v4Options=v4Parse(get('display_options'),{})||{};applyCopy(v4Options);
+ const get=k=>map.get(k)||'';v4Options=v4Parse(get('display_options'),{})||{};applyCopy(v4Options);v14RenderServices(map);
  const text=(id,k)=>{let x=$(id);x.textContent=get(k);x.hidden=!map.has(k)};
  for(const [id,k] of Object.entries({v4English:'english',v4Title:'title',v4Description:'description',v4Promotion:'promotion',v4FooterTitle:'footer_title',v4Adoption:'adoption',v4FooterTag:'footer_tag',v4Notice:'notice',v4PaymentNotice:'payment_notice'}))text(id,k);
  v4Suffix=get('price_suffix');$('v4AvgLabel').textContent=copyText('avg_label')+(v4Suffix?' · '+v4Suffix:'');$('v4TotalLabel').textContent=copyText('total_label')+(v4Suffix?' · '+v4Suffix:'');
  $('v4AvgLabel').hidden=$('avg').hidden=$('v4AvgDivider').hidden=v4Options.show_average_hourly===false;
  $('v4Per').hidden=v4Options.show_per_person===false;$('saving').hidden=v4Options.show_saving===false;$('v4Deposit').hidden=v4Options.show_deposit_preview!==true;$('copy').hidden=v4Options.show_copy===false;$('v4TotalTable').hidden=v4Options.show_total_table===false;$('v4RateTable').hidden=v4Options.show_rate_table===false;
- if(c){let q=quote();renderV4Quote(q.total,q.deposit,+$('people').value)}
+ if(c){let q=quote(),p=+$('people').value;renderV4Quote(q.total,q.deposit,p);$('avg').textContent=v14Average(q.total,p*h);$('v14GroupSummary').textContent=copyText('v14_group_summary').replaceAll('{people}',String(p)).replaceAll('{hours}',String(h))}
  const logo=v4URL(get('logo'));if(logo){$('v4Logo').src=logo;$('v4Logo').hidden=false}
  const make=(tag,t,parent)=>{let e=document.createElement(tag);if(t!=null)e.textContent=t;if(parent)parent.append(e);return e};
  const ann=get('announcement');if(ann){let o=v4Parse(ann,null);let t=typeof o==='object'&&o?o.text:ann;let now=Date.now();if(t&&(!o?.start||now>=Date.parse(o.start))&&(!o?.end||now<=Date.parse(o.end))){let n=make('p',t,$('v4Announcement'));n.className='v4-announcement'}}
  const container=$('v4Blocks');container.replaceChildren();
  // Public RPC returns rows in sort order. List entries also retain their saved order.
  for(const row of rows){const k=row.content_key.slice(11),v=row.content;let section;
- if(k==='services'){let ar=v4Parse(v,[]);if(!Array.isArray(ar))continue;ar=ar.filter(x=>x&&x.enabled!==false&&String(typeof x==='string'?x:x.text||'').trim());if(!ar.length)continue;section=make('section',null,container);section.className='v4-block';if(map.has('service_title'))make('h3',get('service_title'),section);let ul=make('ul',null,section);ul.className='v4-check';for(const x of ar)make('li',typeof x==='string'?x:x.text,ul)}
- else if(k==='faq'){let ar=v4Parse(v,[]);if(!Array.isArray(ar))continue;ar=ar.filter(x=>x?.enabled!==false&&x?.question&&x?.answer);if(!ar.length)continue;section=make('section',null,container);section.className='v4-block';make('h3',copyText('faq_title'),section);for(const x of ar){let d=make('details',null,section);make('summary',x.question,d);make('p',x.answer,d)}}
+ if(k==='services')continue; else if(k==='faq'){let ar=v4Parse(v,[]);if(!Array.isArray(ar))continue;ar=ar.filter(x=>x?.enabled!==false&&x?.question&&x?.answer);if(!ar.length)continue;section=make('section',null,container);section.className='v4-block';make('h3',copyText('faq_title'),section);for(const x of ar){let d=make('details',null,section);make('summary',x.question,d);make('p',x.answer,d)}}
  else if(k==='gallery'){let ar=v4Parse(v,[]);if(!Array.isArray(ar))continue;ar=ar.filter(x=>x?.enabled!==false&&v4URL(typeof x==='string'?x:x.url));if(!ar.length)continue;section=make('section',null,container);make('h3',copyText('gallery_title'),section);let g=make('div',null,section);g.className='v4-gallery';for(const x of ar){let img=make('img',null,g);img.src=v4URL(typeof x==='string'?x:x.url);img.alt=x.alt||copyText('gallery_alt');img.loading='lazy';img.referrerPolicy='no-referrer'}}
  else if(k==='address'||k==='transport'){section=make('section',null,container);section.className='v4-block';make('h3',k==='address'?copyText('address_title'):copyText('transport_title'),section);make('p',v,section)}
  else if(k==='maps'||k==='instagram'){let url=v4URL(v);if(url){section=make('p',null,container);section.className='v4-block';let link=make('a',k==='maps'?copyText('maps_link'):copyText('instagram_link'),section);link.href=url;link.rel='noopener noreferrer';link.target='_blank'}}
  }
 }
-$('v4CopyBank').onclick=()=>{if(v5Current?.payable&&v5Remaining()>0&&v5Current.bank_account)v5Copy(v5Current.bank_account)};
+$('v4CopyBank').onclick=()=>{if(v5Current?.payable&&v5Remaining()>0&&v5Current.bank_account&&!v17ReportMarked(order?.id))v5Copy(v5Current.bank_account,'bank')};
 
 
-let v5Current=null,v5Clock=0,v5Started=0,v5Request=0;
+let v5Current=null,v5Clock=0,v5Started=0,v5Request=0,v26ReceiptBase="";
 const v5UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 function v5Credentials(x){return x&&v5UUID.test(x.id||'')&&v5UUID.test(x.token||'')?{id:x.id,token:x.token}:null}
 function v5ParseLink(x){try{let u=new URL(x,location.href);if(u.origin!==location.origin)return null;let p=new URLSearchParams(u.hash.slice(1));return v5Credentials({id:p.get('order'),token:p.get('token')})}catch{return null}}
-function v5Save(x){let z=v5Credentials(x);if(z)try{sessionStorage.setItem('catOrder',JSON.stringify(z))}catch{}}
+function v5Save(x){let z=v5Credentials(x);if(z)try{sessionStorage.setItem('catOrder',JSON.stringify(z))}catch{}v12ResumeVisibility()}
 function v5Link(){let u=new URL(location.href);u.search='';u.hash=new URLSearchParams({order:order.id,token:order.token}).toString();return u.href}
-async function v5Copy(x){try{await navigator.clipboard.writeText(String(x));msg(copyText('v5_copied'))}catch{prompt(copyText('v5_copy_fail'),String(x))}}
+/*
+V37 local QR code component
+Source: installed qrcode-terminal package, vendor/QRCode, version 0.12.0
+Copyright (c) 2009 Kazuhiko Arase. Original QR Code for JavaScript: MIT.
+The following MIT permission notice is included for the upstream QR implementation:
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+See V37-THIRD-PARTY-LICENSE.txt for distribution license.
+*/
+const v37QRModules={"./QR8bitByte":function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},
+"./QRBitBuffer":function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},
+"./QRErrorCorrectLevel":function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},
+"./QRMaskPattern":function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},
+"./QRMath":function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},
+"./QRMode":function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},
+"./QRPolynomial":function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},
+"./QRRSBlock":function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},
+"./QRUtil":function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},
+"./index":function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}};
+const v37QRCache={};function v37QRRequire(name){if(!Object.prototype.hasOwnProperty.call(v37QRModules,name))throw Error('QR module');if(!v37QRCache[name]){const module={exports:{}};v37QRCache[name]=module;v37QRModules[name](module,module.exports,v37QRRequire)}return v37QRCache[name].exports}
+
+// V37: no network, no customer data in QR, no popup dependency.
+let v37CopySeq=0,v37CopyKind=null;
+function v37ClearCopy(){++v37CopySeq;v37CopyKind=null;$('v37CopyValue').value='';$('v37CopyLabel').textContent='';$('v37CopyPanel').hidden=true;}
+function v37ClearBankCopy(){if(v37CopyKind==='bank')v37ClearCopy()}
+async function v37Copy(value,kind='order',success='v5_copied',help='v5_copy_fail'){
+ v37ClearCopy();const seq=v37CopySeq;v37CopyKind=kind;const text=String(value);
+ const allowed=()=>seq===v37CopySeq&&(kind!=='bank'||Boolean(v5Current?.payable&&v5Remaining()>0&&!v17ReportMarked(order?.id)&&!v12Locked));
+ if(!allowed()){v37ClearCopy();return;}
+ try{if(!navigator.clipboard?.writeText)throw Error('clipboard');await navigator.clipboard.writeText(text);if(allowed())msg(copyText(success));return}catch{}
+ if(!allowed())return;
+ const field=$('v37CopyValue');$('v37CopyLabel').textContent=copyText(help);field.value=text;$('v37CopyPanel').hidden=false;
+ try{field.focus({preventScroll:true});field.select();field.setSelectionRange(0,text.length)}catch{};
+}
+$('v37CopyClose').onclick=v37ClearCopy;
+function v37QrSet(id,url){const el=$(id),canvas=el.querySelector('canvas');el.open=false;el.hidden=!url;canvas.hidden=true;canvas.width=canvas.height=1;el.querySelector('p').hidden=true;el.removeAttribute('data-url');if(url)el.dataset.url=url;}
+function v37QrDraw(id){const el=$(id),url=el.dataset.url,canvas=el.querySelector('canvas'),fail=el.querySelector('p');if(!el.open||el.hidden||!url)return;try{if(url!==v18LineURL()||url.length>512||!/^[\x20-\x7E]+$/.test(url))throw Error('QR URL');const QR=v37QRRequire('./index');const code=new QR(-1,v37QRRequire('./QRErrorCorrectLevel').M);code.addData(url);code.make();const count=code.getModuleCount(),scale=6;canvas.width=canvas.height=(count+8)*scale;const ctx=canvas.getContext('2d');if(!ctx)throw Error('canvas');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#000';for(let y=0;y<count;y++)for(let x=0;x<count;x++)if(code.isDark(y,x))ctx.fillRect((x+4)*scale,(y+4)*scale,scale,scale);canvas.setAttribute('aria-label',copyText('v37_qr_label'));canvas.hidden=false;fail.hidden=true;}catch{canvas.hidden=true;fail.hidden=false}}
+for(const id of ['v37LineQr','v37ExceptionQr'])$(id).addEventListener('toggle',()=>v37QrDraw(id));
+function v37Resume(){if(document.visibilityState==='hidden'||v12Locked||!v5Credentials(order)||$('payment').hidden||!v5Current)return;if(v5Current.status==='pending_payment'&&!v26ServerElapsed(v5Current))v5Refresh(true);}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')v37Resume()});
+window.addEventListener('pageshow',e=>{if(e.persisted)v37Resume()});
+async function v5Copy(x,kind='order'){return v37Copy(x,kind)}
 function v5Remaining(){return v5Current?Date.parse(v5Current.payment_deadline)-(v5Clock+performance.now()-v5Started):0}
-function v5PaymentVisibility(on){for(let id of ['v4CopyBank','v5CopyAmount','last5','report'])$(id).hidden=!on;document.querySelector('label[for="last5"]').hidden=!on;$('report').disabled=!on}
-function v5Tick(){if(!v5Current||v5Current.status!=='pending_payment'){ $('v5Countdown').textContent='';return}let ms=v5Remaining();if(!Number.isFinite(ms)||ms<=0){$('v5Countdown').textContent=copyText('v5_expired');v5PaymentVisibility(false);if(v5Current.payable){v5Current.payable=false;let text=$('receipt').textContent.split('\n');let ix=text.indexOf(copyText('v5_bank_note'));if(ix>=0)$('receipt').textContent=text.slice(0,ix).join('\n')}return}let t=Math.ceil(ms/1000);$('v5Countdown').textContent=copyText('v5_countdown')+'：'+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
-async function v5Refresh(){let z=v5Credentials(order),seq=++v5Request;v5Current=null;v5PaymentVisibility(false);$('v5Countdown').textContent='';$('receipt').textContent=copyText('v5_loading');if(!z){$('receipt').textContent=copyText('v5_invalid');return}try{let r=await rpc('customer_order_v5',{p_id:z.id,p_token:z.token});if(seq!==v5Request)return;if(!r||r.id!==z.id)throw Error('ORDER_NOT_FOUND');v5Current=r;v5Clock=Date.parse(r.server_now);v5Started=performance.now();let lines=[copyText('order_heading')+' '+r.booking_number,copyText('v5_status')+'：'+(copyText('v5_status_'+r.status)||copyText('v5_status_unknown')),copyText('v5_time')+'：'+dt(r.start_at)+' ～ '+dt(r.end_at),copyText('v5_total')+' NT$ '+fmt(r.total_amount),copyText('v5_deposit')+' NT$ '+fmt(r.deposit_amount),copyText('v5_paid')+' NT$ '+fmt(r.paid_amount)];if(!['cancelled','expired','completed','no_show'].includes(r.status))lines.push(copyText('v5_balance')+' NT$ '+fmt(Math.max(0,r.total_amount-r.paid_amount)));if(r.refund_amount>0)lines.push(copyText('v5_refunded')+' NT$ '+fmt(r.refund_amount));if(r.refund_status==='pending')lines.push(copyText('v5_refund_due')+' NT$ '+fmt(r.refund_due_amount));if(r.status==='pending_payment'){if(r.payment_deadline)lines.push(copyText('v5_deadline')+'：'+dt(r.payment_deadline));if(r.payable&&v5Remaining()>0){lines.push(copyText('v5_bank_note'),copyText('v5_bank_name')+'：'+r.bank_name+' ('+r.bank_code+')',copyText('v5_bank_account')+'：'+r.bank_account,copyText('v5_bank_holder')+'：'+r.bank_account_name,copyText('v5_report_confirm'));v5PaymentVisibility(true)}else lines.push(copyText(v5Remaining()<=0?'v5_expired':'v5_no_bank'))}if(r.status==='pending_review')lines.push(copyText('v5_review'));$('receipt').textContent=lines.join('\n');v5Tick();v5Save(z)}catch(e){if(seq===v5Request){$('receipt').textContent=copyText('v5_invalid');v5PaymentVisibility(false)}}}
-$('v5CopyLink').onclick=()=>{if(v5Credentials(order))v5Copy(v5Link())};$('v5CopyAmount').onclick=()=>{if(v5Current?.payable&&v5Remaining()>0)v5Copy(v5Current.deposit_amount)};
-$('v5Open').onclick=()=>{let z=v5ParseLink($('v5LinkInput').value.trim());if(!z){msg(copyText('v5_invalid'));return}order=z;$('v5LinkInput').value='';showOrder()};
-$('v5New').onclick=()=>{++v5Request;v5Current=null;order=null;try{sessionStorage.removeItem('catOrder')}catch{}$('payment').hidden=true;$('reserve').hidden=!c?.enabled;msg(copyText('v5_active_order'))};
-let v5Initial=v5ParseLink(location.href);if(v5Initial){history.replaceState(null,'',location.pathname+location.search);v5Save(v5Initial)}else{try{v5Initial=v5Credentials(JSON.parse(sessionStorage.getItem('catOrder')))}catch{}}
-setInterval(v5Tick,1000);init().finally(()=>{if(v5Initial&&!order){order=v5Initial;showOrder()}});
+function v26ServerElapsed(r){const d=Date.parse(r?.payment_deadline),n=Date.parse(r?.server_now);return r?.status==='pending_payment'&&Number.isFinite(d)&&Number.isFinite(n)&&d<=n;}
+function v5PaymentVisibility(on){on=Boolean(on&&!v17ReportMarked(order?.id));if(!on)v37ClearBankCopy();for(let id of ['v4CopyBank','v5CopyAmount','last5','report','v26DeadlineNotice'])$(id).hidden=!on;document.querySelector('label[for="last5"]').hidden=!on;$('v4PaymentNotice').hidden=!on||!$('v4PaymentNotice').textContent;$('report').disabled=!on||v12Locked}
+function v5Tick(){if(!v5Current||v5Current.status!=='pending_payment'){if(v5Current)$('v5Countdown').textContent='';return}let ms=v5Remaining();if(!Number.isFinite(ms)||ms<=0){v5PaymentVisibility(false);v5Current.payable=false;$('receipt').textContent=v26ReceiptBase+v17ReportNote(order?.id);if(v26ServerElapsed(v5Current)){$('v5Countdown').textContent='';return}$('v5Countdown').textContent=copyText('v26_checking');v25ExceptionClear();if(!v12Locked)v5Refresh(true);return}let t=Math.ceil(ms/1000);$('v5Countdown').textContent=copyText('v5_countdown')+'：'+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function v18LineURL(){try{const u=new URL(c?.line_url||'');return u.protocol==='https:'&&['lin.ee','line.me'].includes(u.hostname)&&!u.username&&!u.password&&!u.port?u.href:null}catch{return null}}
+function v25ExceptionClear(){v37QrSet('v37ExceptionQr',null);$('v25Exception').hidden=true;$('v26ExceptionDetails').open=false;$('v26ExceptionTitle').textContent='';$('v26ExceptionHelp').textContent='';$('v25ExceptionText').textContent='';$('v25ExceptionOpen').hidden=true;$('v25ExceptionOpen').removeAttribute('href');$('v25ExceptionMissing').hidden=true;}
+function v25ExceptionSync(r){v25ExceptionClear();if(!r||r.id!==order?.id||!r.booking_number||!Number.isFinite(Date.parse(r.start_at))||!Number.isFinite(Date.parse(r.end_at)))return;const kind=r.status==='cancelled'?'cancel':r.status==='expired'||v26ServerElapsed(r)?'expired':r.status==='pending_payment'&&v17ReportMarked(r.id)?'unknown':null;if(!kind)return;$('v26ExceptionTitle').textContent=copyText('v26_'+kind+'_title');$('v26ExceptionHelp').textContent=copyText('v26_'+kind+'_help');$('v25ExceptionText').textContent=[copyText(kind==='unknown'?'v25_exception_message':'v26_'+kind+'_message'),copyText('order_heading')+' '+r.booking_number,copyText('v5_time')+'：'+dt(r.start_at)+' ～ '+dt(r.end_at)].join('\n');const url=v18LineURL();if(url){v37QrSet('v37ExceptionQr',url);$('v25ExceptionOpen').href=url;$('v25ExceptionOpen').hidden=false}else $('v25ExceptionMissing').hidden=false;$('v25Exception').hidden=false;}
+$('v25ExceptionCopy').onclick=()=>{if(!v12Locked&&!$('v25Exception').hidden&&$('v26ExceptionDetails').open&&$('v25ExceptionText').textContent)v5Copy($('v25ExceptionText').textContent)};
+function v18LineClear(){v25ExceptionClear();v37QrSet('v37LineQr',null);$('v18LineStep').hidden=true;$('v18LineText').textContent='';$('v18LineOpen').hidden=true;$('v18LineOpen').removeAttribute('href');$('v18LineMissing').hidden=true;}
+function v18LineSync(r){v18LineClear();if(!r||!['pending_review','confirmed'].includes(r.status)||r.id!==order?.id||!r.booking_number||!Number.isFinite(Date.parse(r.start_at))||!Number.isFinite(Date.parse(r.end_at)))return;const text=[copyText('v18_line_message'),copyText('order_heading')+' '+r.booking_number,copyText('v5_time')+'：'+dt(r.start_at)+' ～ '+dt(r.end_at)].join('\n');$('v18LineText').textContent=text;const url=v18LineURL();if(url){v37QrSet('v37LineQr',url);$('v18LineOpen').href=url;$('v18LineOpen').hidden=false}else $('v18LineMissing').hidden=false;$('v18LineStep').hidden=false;}
+$('v18LineCopy').onclick=()=>{if(!v12Locked&&!$('v18LineStep').hidden&&$('v18LineText').textContent)v5Copy($('v18LineText').textContent)};
+async function v5Refresh(boundary=false){v37ClearCopy();let z=v5Credentials(order),seq=++v5Request;const prior=boundary?v26ReceiptBase:'';v5Current=null;v26ReceiptBase='';v18LineClear();v5PaymentVisibility(false);$('v5New').textContent=copyText('v5_new');$('v5Countdown').textContent='';$('receipt').textContent=boundary?prior+'\n'+copyText('v26_checking'):copyText('v5_loading');if(!z){$('receipt').textContent=copyText('v5_invalid');return}try{let r=await rpc('customer_order_v5',{p_id:z.id,p_token:z.token});if(seq!==v5Request)return;if(!r||r.id!==z.id)throw Error('ORDER_NOT_FOUND');v5Current=r;v5Clock=Date.parse(r.server_now);v5Started=performance.now();const elapsed=v26ServerElapsed(r);let lines=[copyText('order_heading')+' '+r.booking_number,copyText('v5_status')+'：'+(elapsed?copyText('v26_elapsed_status'):(copyText('v5_status_'+r.status)||copyText('v5_status_unknown'))),copyText('v5_time')+'：'+dt(r.start_at)+' ～ '+dt(r.end_at),copyText('v5_total')+' NT$ '+fmt(r.total_amount),copyText('v5_deposit')+' NT$ '+fmt(r.deposit_amount),copyText('v5_paid')+' NT$ '+fmt(r.paid_amount)];if(!['cancelled','expired','completed','no_show'].includes(r.status))lines.push(copyText('v5_balance')+' NT$ '+fmt(Math.max(0,r.total_amount-r.paid_amount)));if(r.refund_amount>0)lines.push(copyText('v5_refunded')+' NT$ '+fmt(r.refund_amount));if(r.refund_status==='pending')lines.push(copyText('v5_refund_due')+' NT$ '+fmt(r.refund_due_amount));let showBank=false;if(r.status==='pending_payment'){if(r.payment_deadline)lines.push(copyText('v5_deadline')+'：'+dt(r.payment_deadline));showBank=Boolean(r.payable&&v5Remaining()>0&&!v17ReportMarked(z.id));if(elapsed)lines.push(copyText('v26_elapsed'));else if(!showBank&&!v17ReportMarked(z.id))lines.push(copyText('v5_no_bank'))}if(r.status==='pending_review')lines.push(copyText('v5_review'),copyText('v26_review_note'));if(r.status==='expired'){lines.push(copyText(v17ReportMarked(z.id)?'v26_elapsed':'v26_expired'));if(!v17ReportMarked(z.id))$('v5New').textContent=copyText('v26_rebook')}if(['pending_review','confirmed','completed'].includes(r.status))v17MarkReport(z.id,false);v26ReceiptBase=lines.join('\n');if(showBank){lines.push(copyText('v5_bank_note'),copyText('v5_bank_name')+'：'+r.bank_name+' ('+r.bank_code+')',copyText('v5_bank_account')+'：'+r.bank_account,copyText('v5_bank_holder')+'：'+r.bank_account_name,copyText('v5_report_confirm'));v5PaymentVisibility(true)}$('receipt').textContent=lines.join('\n')+v17ReportNote(z.id);v18LineSync(r);v25ExceptionSync(r);v5Tick();v5Save(z)}catch(e){if(seq===v5Request){v5Current=null;$('receipt').textContent=(boundary?prior+'\n'+copyText('v26_check_failed'):copyText('v5_invalid'))+v17ReportNote(z.id);v5PaymentVisibility(false)}}}
+$('v5CopyLink').onclick=()=>{if(v5Credentials(order))v5Copy(v5Link())};$('v5CopyAmount').onclick=()=>{if(v5Current?.payable&&v5Remaining()>0&&!v17ReportMarked(order?.id))v5Copy(v5Current.deposit_amount,'bank')};
+$('v5Open').onclick=()=>{if(v12Locked)return;let z=v5ParseLink($('v5LinkInput').value.trim());if(!z){msg(copyText('v5_invalid'));return}order=z;$('v5LinkInput').value='';showOrder()};
+$('v12Resume').onclick=()=>{if(v12Locked)return;let z=v12Saved();if(z){order=z;showOrder()}};v12ResumeVisibility();$('v5New').onclick=()=>{if(v12Locked)return;v37ClearCopy();++v5Request;v5Current=null;v26ReceiptBase='';v18LineClear();order=null;$('last5').value='';clearSlots();$('payment').hidden=true;$('reserve').hidden=!c?.enabled;v14SyncCTA();v12ResumeVisibility();msg(copyText('v12_saved'))};
+
+const v16StorageKey='catPendingReserveV16';
+let v16Key=null,v16StorageOK=true;
+function v16Read(){try{let k=sessionStorage.getItem(v16StorageKey);if(k&&!v5UUID.test(k))throw Error('INVALID_KEY');return k}catch{v16StorageOK=false;return null}}
+function v16NewKey(){let a=crypto.getRandomValues(new Uint8Array(16));a[6]=(a[6]&15)|64;a[8]=(a[8]&63)|128;let x=Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');return x.slice(0,8)+'-'+x.slice(8,12)+'-'+x.slice(12,16)+'-'+x.slice(16,20)+'-'+x.slice(20)}
+function v16Persist(){try{if(!v16StorageOK)throw Error('STORAGE');if(!v16Key)v16Key=v16NewKey();sessionStorage.setItem(v16StorageKey,v16Key);if(sessionStorage.getItem(v16StorageKey)!==v16Key)throw Error('STORAGE');return true}catch{v16StorageOK=false;return false}}
+function v16Sync(){$('v16Recover').hidden=!v16Key;$('v16Recover').disabled=v12Locked;if(v16Key&&v12Uncertain)$('v5Lookup').querySelector('details').open=true;if(!v16StorageOK||v12Uncertain)$('submitBooking').disabled=true;}
+function v16Clear(){try{sessionStorage.removeItem(v16StorageKey);if(sessionStorage.getItem(v16StorageKey)!==null)throw Error('STORAGE');v16Key=null;v12Uncertain=false}catch{v16StorageOK=false;v12Uncertain=true}v16Sync()}
+function v16Accept(r){let z=v5Credentials(r);if(!z)throw Error('V12_UNKNOWN_RESULT');order=z;v5Save(z);let saved=v12Saved();if(saved?.id===z.id&&saved?.token===z.token)v16Clear();else v12Uncertain=true;showOrder()}
+$('v16Recover').onclick=async()=>{if(v12Locked||!v16Key)return;const unlock=v12Lock();try{let r=await rpc('customer_recover_v16',{p_request:v16Key});if(r===null){v12Uncertain=false;clearSlots();msg(copyText('v16_not_found'))}else{v16Accept(r);msg(copyText('v16_recovered'))}}catch{v12Uncertain=true;msg(copyText('v12_uncertain'))}finally{unlock()}};
+
+v16Key=v16Read();v12Uncertain=Boolean(v16Key);v16Sync();let v5Initial=v5ParseLink(location.href);if(v5Initial){history.replaceState(null,'',location.pathname+location.search);v5Save(v5Initial)}else{try{v5Initial=v5Credentials(JSON.parse(sessionStorage.getItem('catOrder')))}catch{}}
+setInterval(v5Tick,1000);init().finally(()=>{if(v5Initial&&!order&&!v16Key){order=v5Initial;showOrder()}if(v16Key){v16Sync();msg(copyText('v12_uncertain'))}else if(!v16StorageOK){v16Sync();msg(copyText('v16_storage_error'))}});
 </script></body></html>
